@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions · Money Balance Manager{% endblock %}
+
+{% block content %}
+<div class="page-heading heading-with-action">
+    <div>
+        <p class="eyebrow">YOUR MONEY, IN MOTION</p>
+        <h1>Transactions</h1>
+        <p class="muted">Review and manage your income and expenses.</p>
+    </div>
+    <a class="button button-primary" href="{{ url_for('new_transaction') }}">＋ Add transaction</a>
+</div>
+
+<section class="panel transactions-panel">
+    <form class="filters" method="get" action="{{ url_for('transactions') }}">
+        <div class="filter-field">
+            <label for="type">Type</label>
+            <select id="type" name="type">
+                <option value="">All types</option>
+                <option value="income" {{ 'selected' if selected_type == 'income' else '' }}>Income</option>
+                <option value="expense" {{ 'selected' if selected_type == 'expense' else '' }}>Expense</option>
+            </select>
+        </div>
+        <div class="filter-field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {{ 'selected' if selected_category == category else '' }}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="button button-secondary" type="submit">Apply filters</button>
+        {% if selected_type or selected_category %}
+            <a class="clear-filters" href="{{ url_for('transactions') }}">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if transactions %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>TRANSACTION</th><th>DATE</th><th>TYPE</th><th class="amount-cell">AMOUNT</th><th class="actions-heading">ACTIONS</th></tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transactions %}
+                        <tr>
+                            <td>
+                                <span class="transaction-category">{{ transaction.category }}</span>
+                                {% if transaction.note %}<span class="transaction-note">{{ transaction.note }}</span>{% endif %}
+                            </td>
+                            <td>{{ transaction.transaction_date }}</td>
+                            <td><span class="type-pill type-{{ transaction.type }}">{{ transaction.type }}</span></td>
+                            <td class="amount-cell {{ 'positive' if transaction.type == 'income' else 'negative' }}">
+                                {{ '+' if transaction.type == 'income' else '−' }}{{ transaction.amount|money }}
+                            </td>
+                            <td class="row-actions">
+                                <a class="action-link" href="{{ url_for('edit_transaction', transaction_id=transaction.id) }}">Edit</a>
+                                <form method="post" action="{{ url_for('delete_transaction', transaction_id=transaction.id) }}" onsubmit="return confirm('Delete this transaction?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="action-link action-danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state compact-empty">
+            <span class="empty-icon" aria-hidden="true">↕</span>
+            <h3>No transactions found</h3>
+            <p>{% if selected_type or selected_category %}Try changing your filters.{% else %}Add an income or expense to get started.{% endif %}</p>
+            {% if not selected_type and not selected_category %}
+                <a class="button button-primary" href="{{ url_for('new_transaction') }}">Add transaction</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

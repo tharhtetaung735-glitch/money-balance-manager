@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · Money Balance Manager{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <p class="eyebrow">TRANSACTION DETAILS</p>
+    <h1>{{ page_title }}</h1>
+    <p class="muted">Keep your records clear and up to date.</p>
+</div>
+
+<section class="panel form-panel">
+    <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="form-grid">
+            <div class="form-field">
+                {{ form.type.label }}
+                {{ form.type(class_="form-control") }}
+                {% for error in form.type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.amount.label }}
+                <div class="amount-input">
+                    {{ form.amount(
+                        class_="form-control",
+                        min="1",
+                        max="9223372036854775807",
+                        step="1",
+                        placeholder="0"
+                    ) }}
+                    <span>Ks</span>
+                </div>
+                {% for error in form.amount.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.category.label }}
+                {{ form.category(class_="form-control", maxlength="40", placeholder="e.g. Food, Salary") }}
+                {% for error in form.category.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.transaction_date.label }}
+                {{ form.transaction_date(class_="form-control") }}
+                {% for error in form.transaction_date.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field form-field-wide">
+                {{ form.note.label }}
+                {{ form.note(class_="form-control", maxlength="250", placeholder="Add a note (optional)") }}
+                {% for error in form.note.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="button button-quiet" href="{{ url_for('transactions') }}">Cancel</a>
+            {{ form.submit(class_="button button-primary") }}
+        </div>
+    </form>
+</section>
+{% endblock %}

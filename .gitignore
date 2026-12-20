@@ -1,2 +1,7 @@
-__pycache__/ 
-finance_data.json 
+__pycache__/
+money_balance.db
+money_balance.db-shm
+money_balance.db-wal
+.venv/
+venv/
+*.py[cod]

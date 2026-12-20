@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>{% block title %}Money Balance Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('dashboard') }}">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span>Money <strong>Balance</strong></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">
+                    <span aria-hidden="true">⌂</span> Overview
+                </a>
+                <a class="{{ 'active' if request.endpoint == 'transactions' else '' }}" href="{{ url_for('transactions') }}">
+                    <span aria-hidden="true">↕</span> Transactions
+                </a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-icon" aria-hidden="true">✦</span>
+                <p>A clearer view of where your money goes.</p>
+            </div>
+            <div class="sidebar-footer">PERSONAL FINANCE</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <span>Personal finance</span>
+                <a class="topbar-link" href="{{ url_for('new_transaction') }}">＋ Add transaction</a>
+            </header>
+            <section class="content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-list" aria-live="polite">
+                            {% for category, message in messages %}
+                                <div class="flash flash-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </section>
+            <footer class="page-footer">Money Balance Manager <span>·</span> Take control, one transaction at a time.</footer>
+        </main>
+    </div>
+</body>
+</html>
