@@ -15,6 +15,7 @@ def load_balance():
     except (json.JSONDecodeError, IOError):
         # If the file got accidentally emptied or corrupted, start safely at 0
         print("Data got accidentally emptied or corrupted")
+        return 0
 
 def save_balance(balance):
     data = {"balance": balance}

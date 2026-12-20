@@ -1,10 +1,5 @@
-import os
 import datetime
-import subprocess
-import time
-
-def clear_terminal():
-    os.system("cls" if os.name == "nt" else "clear")
+from terminal import clear_terminal
 
 def display_menu(balance):
     clear_terminal()
@@ -27,10 +22,10 @@ def get_user_input():
             if 1 <= choice <= 3:
                 return choice
             print("Invalid choice. Please enter a number between 1 and 3.")
-            break
+            continue
 
         except ValueError:
             print("Invalid input. Please enter a number.")
-            break
+            continue
 
             

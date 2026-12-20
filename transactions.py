@@ -1,7 +1,4 @@
-import os
-
-def clear_terminal():
-    os.system("cls" if os.name == "nt" else "clear")
+from terminal import clear_terminal
 
 def get_amount(prompt_text):
     while True:
@@ -14,29 +11,30 @@ def get_amount(prompt_text):
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
+
 def add_expense(balance):
+    clear_terminal()
+
+    print("\n--- Add Expense ---")
+    amount = get_amount("Enter expense amount (Ks): ")
+
+    if amount > balance:
+        print(f"Not enough balance! You only have {balance:,}Ks.")
+        return balance
+
+    balance = balance - amount
+    print(f"Spent -{amount:,}Ks! Remaining balance: {balance:,}Ks")
+
+    return balance
+
+
+def add_income(balance):
     clear_terminal()
 
     print("\n--- Add Income ---")
     amount = get_amount("Enter income amount (Ks): ")
     balance = balance + amount
     print(f"Added +{amount:,}Ks! New balance: {balance:,}Ks")
-    
+
     return balance
-
-def add_income(balance):
-    clear_terminal()
-
-    print("\n--- Add Expense ---")
-    amount = get_amount("Enter expense amount (Ks): ")
-    
-    if amount > balance:
-        print(f"Not enough balance! You only have {balance:,}Ks.")
-        return balance
-        
-    balance = balance - amount
-    print(f"Spent -{amount:,}Ks! Remaining balance: {balance:,}Ks")
-    return balance
-
-
 

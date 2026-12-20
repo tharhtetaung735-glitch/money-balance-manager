@@ -1,8 +1,9 @@
 import sys
 import time
-from ui import display_menu, get_user_input, clear_terminal
+from ui import display_menu, get_user_input
 from transactions import add_expense, add_income
-from storage import load_balance, save_balance 
+from storage import load_balance, save_balance
+from terminal import clear_terminal
 
 def handle_choice(choice, balance):
 
